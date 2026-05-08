@@ -1,57 +1,58 @@
 import React from 'react'
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import {
+  createHashRouter,
+  RouterProvider
+} from "react-router-dom"
+
 import Home from './Router/Home'
 import Cart from './Router/Cart'
 import Products from './Router/Products'
 import Item from './Router/Item'
 import Login from './Router/Login'
 import MainHome from './Router/MainHome'
-import './App.css'
 import Signup from './Router/Signup'
 
+import './App.css'
 
-let Router = createBrowserRouter([
+let Router = createHashRouter([
   {
     path: "/",
-    element: <Home></Home>,
+    element: <Home />,
     children: [
       {
         index: true,
-        element: <MainHome></MainHome>
+        element: <MainHome />
       },
       {
         path: "/login",
-        element: <Login></Login>
+        element: <Login />
       },
       {
-        path: "signup",
-        element: <Signup></Signup>
+        path: "/signup",
+        element: <Signup />
       },
       {
         path: "/cart",
-        element: <Cart></Cart>
+        element: <Cart />
       },
       {
         path: "/products",
-        element: <Products></Products>,
+        element: <Products />,
         children: [
           {
             path: "/products/item",
-            element: <Item></Item>
+            element: <Item />
           }
         ]
       }
-
     ]
   }
 ])
 
-
-
 const App = () => {
   return (
     <div>
-      <RouterProvider router={Router}></RouterProvider>
+      <RouterProvider router={Router} />
     </div>
   )
 }
